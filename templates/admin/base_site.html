@@ -1,0 +1,73 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block extrastyle %}
+<style>
+html, body, .module, .dashboard-module, .change-form, .change-list, .submit-row, .module table, .field-box {
+    background-color: #1e1e2f !important;
+    color: #e0e0e0 !important;
+    font-family: "Tahoma", sans-serif;
+}
+
+#header, #user-tools { background-color: #2a2a3f !important; color:#fff !important; border-bottom:1px solid #444; }
+
+#site-name a {
+    display: flex;
+    align-items: center;
+    color: #ffcc00 !important;
+    font-size: 22px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+#site-name img { height:40px; margin-right:10px; border-radius:4px; }
+
+#nav-sidebar, #nav-sidebar ul, #nav-sidebar li, .model-opts {
+    background-color: #2a2a3f !important; color:#c5c5ff !important;
+}
+
+#nav-sidebar a { color:#c5c5ff !important; }
+#nav-sidebar a:hover { background-color:#3f3f5f !important; color:#fff !important; }
+
+table, th, td { border-color:#444 !important; }
+th { background-color:#2a2a3f !important; color:#ffcc00 !important; }
+tr:nth-child(even){ background-color:#26263a !important; }
+tr:hover{ background-color:#3f3f5f !important; }
+
+input, select, textarea, .field-box {
+    background-color:#2a2a3f !important; color:#e0e0e0 !important; border:1px solid #444 !important; border-radius:4px; padding:4px;
+}
+input:focus, select:focus, textarea:focus { border-color:#3f51b5 !important; outline:none !important; }
+
+.button, input[type="submit"], .submit-row input {
+    background:#4caf50 !important; border:none !important; color:white !important; padding:5px 12px; border-radius:6px; cursor:pointer;
+}
+.button:hover, input[type="submit"]:hover, .submit-row input:hover { background:#388e3c !important; }
+
+/* پیام‌ها */
+.success, .errornote, .warning { background-color:#333355 !important; color:#fff !important; border-left:4px solid #4caf50 !important; padding:8px !important; border-radius:4px; }
+
+/* scrollbar */
+::-webkit-scrollbar { width:8px; }
+::-webkit-scrollbar-thumb { background-color:#555; border-radius:4px; }
+::-webkit-scrollbar-track { background-color:#1e1e2f; }
+
+/* ریسپانسیو جدول‌ها */
+@media (max-width:768px) {
+    table, thead, tbody, th, td, tr { display:block; }
+    tr { margin-bottom:15px; border-bottom:1px solid #444; }
+    th { display:none; }
+    td { display:flex; justify-content:space-between; padding:8px; border-bottom:1px solid #333; }
+}
+</style>
+{% endblock %}
+
+{% block branding %}
+<h1 id="site-name">
+    <a href="{% url 'admin:index' %}">
+        <img src="{% static 'images/logo.png' %}" alt="لوگو">
+        مدیریت اختصاصی من
+    </a>
+</h1>
+{% endblock %}
+{% block content %}{% endblock %}
